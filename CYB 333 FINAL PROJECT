@@ -1,0 +1,29 @@
+#!/bin/bash
+#Enable ufw and set default policies
+echo "y" | sudo ufw --force enable
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+#Allow common services
+sudo ufw allow 22/tcp   # SSH
+sudo ufw allow 80/tcp   # HTTP  
+sudo ufw allow 443/tcp  # HTTPS
+sudo ufw allow 53/tcp   # DNS   
+sudo ufw allow 53/udp   # DNS
+sudo ufw allow 25/tcp   # SMTP
+sudo ufw allow 110/tcp  # POP3
+sudo ufw allow 143/tcp  # INAP
+sudo ufw allow 3306/tcp # MySQL
+sudo ufw allow 5432/tcp # PostgreSQL
+sudo ufw allow 6379/tcp # Redis
+sudo ufw allow 27017/tcp # MongoDB
+#Enable logging
+sudo ufw logging on
+#Reload ufw to apply changes
+
+
+
+
+
+
+
+
